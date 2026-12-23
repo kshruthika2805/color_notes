@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7254a5">
+  <title>ColorNotes - My Notes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="topbar">
+      <div>
+        <h2>📝 ColorNotes</h2>
+        <p>Your thoughts, your colors.</p>
+      </div>
+      <button class="theme-btn" id="settingsButton" type="button" onclick="openSettings()">⚙ Settings</button>
+    </header>
+
+    <section id="homePage">
+      <div class="search-box">
+        <input type="search" id="searchInput" class="form-control" placeholder="🔍 Search your notes..." oninput="displayNotes()">
+      </div>
+
+      <section class="note-editor">
+        <h4 id="editorTitle">Create a New Note</h4>
+        <input type="text" id="noteTitle" class="form-control mb-3" maxlength="100" placeholder="Note title">
+        <textarea id="noteContent" class="form-control mb-3" rows="5" placeholder="Write your thoughts here..."></textarea>
+
+        <label class="form-label">Choose Note Color</label>
+        <div class="color-options mb-3" id="noteColors">
+          <button type="button" aria-label="Pink" title="Pink" style="background:#ffb3ba" onclick="selectColor('#ffb3ba', this)"></button>
+          <button type="button" aria-label="Blue" title="Blue" style="background:#bae1ff" onclick="selectColor('#bae1ff', this)"></button>
+          <button type="button" aria-label="Green" title="Green" style="background:#baffc9" onclick="selectColor('#baffc9', this)"></button>
+          <button type="button" aria-label="Yellow" title="Yellow" style="background:#ffffba" onclick="selectColor('#ffffba', this)"></button>
+          <button type="button" aria-label="Purple" title="Purple" style="background:#e5baff" onclick="selectColor('#e5baff', this)"></button>
+          <button type="button" aria-label="Peach" title="Peach" style="background:#ffd6a5" onclick="selectColor('#ffd6a5', this)"></button>
+        </div>
+
+        <button class="add-btn" type="button" onclick="saveNote()">＋ Save Note</button>
+        <button class="cancel-btn" id="cancelBtn" type="button" onclick="resetEditor()" hidden>Cancel</button>
+      </section>
+
+      <div class="notes-heading">
+        <h4>My Notes</h4>
+        <span id="noteCount">0 Notes</span>
+      </div>
+      <div class="notes-grid" id="notesContainer"></div>
+    </section>
+
+    <section id="settingsPage" class="settings-page" hidden>
+      <div class="settings-header">
+        <div>
+          <h3>⚙ App Settings</h3>
+          <p>Personalize your ColorNotes experience.</p>
+        </div>
+        <button class="close-btn" type="button" onclick="closeSettings()" aria-label="Close settings">✕</button>
+      </div>
+
+      <h5>App Background Color</h5>
+      <p>Choose a background for the whole app. Your choice is saved automatically.</p>
+      <div class="color-options background-options" id="backgroundColors">
+        <button type="button" aria-label="Soft pink" title="Soft pink" style="background:#fff5f5" onclick="changeBackground('#fff5f5', this)"></button>
+        <button type="button" aria-label="Soft blue" title="Soft blue" style="background:#f0f4ff" onclick="changeBackground('#f0f4ff', this)"></button>
+        <button type="button" aria-label="Soft green" title="Soft green" style="background:#f0fff4" onclick="changeBackground('#f0fff4', this)"></button>
+        <button type="button" aria-label="Cream" title="Cream" style="background:#fff9e6" onclick="changeBackground('#fff9e6', this)"></button>
+        <button type="button" aria-label="Lavender" title="Lavender" style="background:#f7efff" onclick="changeBackground('#f7efff', this)"></button>
+        <button type="button" aria-label="Light aqua" title="Light aqua" style="background:#e8f4f8" onclick="changeBackground('#e8f4f8', this)"></button>
+        <button type="button" aria-label="Charcoal" title="Charcoal" style="background:#222831" onclick="changeBackground('#222831', this)"></button>
+        <button type="button" aria-label="Navy" title="Navy" style="background:#1e293b" onclick="changeBackground('#1e293b', this)"></button>
+      </div>
+      <button class="reset-btn" type="button" onclick="changeBackground('#fff5f5')">Reset background</button>
+      <hr>
+      <h5>About</h5>
+      <p>ColorNotes — a simple place to collect your ideas, reminders and plans.</p>
+      <button class="add-btn" type="button" onclick="closeSettings()">← Back to Notes</button>
+    </section>
+
+    <footer>Made with ❤️ | ColorNotes</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

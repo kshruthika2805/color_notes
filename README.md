@@ -23,3 +23,5 @@ This starter version stores data in the browser's local storage. Notes are not s
 - `index.html` — app structure
 - `style.css` — design and responsive layout
 - `script.js` — notes, colors, search, pinning and local storage
+
+<img width="1887" height="555" alt="image" src="https://github.com/user-attachments/assets/0dde9f40-d7e3-41bc-8b85-6cd7e9c48bcb" />
